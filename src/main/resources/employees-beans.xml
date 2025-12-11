@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd">
+
+    <bean id="ceo" class="com.techcorp.employee.model.Employee">
+        <property name="name" value="Adam"/>
+        <property name="surname" value="Szef"/>
+        <property name="email" value="ceo@techcorp.com"/>
+        <property name="companyName" value="TechCorp"/>
+        <property name="jobTitle" value="PREZES"/>
+        <property name="salary" value="25000.0"/>
+    </bean>
+
+    <bean id="cto" class="com.techcorp.employee.model.Employee">
+        <property name="name" value="Ewa"/>
+        <property name="surname" value="Techniczna"/>
+        <property name="email" value="cto@techcorp.com"/>
+        <property name="companyName" value="TechCorp"/>
+        <property name="jobTitle" value="WICEPREZES"/>
+        <property name="salary" value="18000.0"/>
+    </bean>
+
+    <util:list id="xmlEmployeeList" value-type="com.techcorp.employee.model.Employee">
+        <ref bean="ceo"/>
+        <ref bean="cto"/>
+    </util:list>
+
+</beans>
