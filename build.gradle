@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.3' // Wersja Spring Boot 3.x
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'com.techcorp'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '17' // Spring Boot 3 wymaga min. Java 17
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    // Narzędzia
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Biblioteki z poprzedniego projektu (zachowujemy je)
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.opencsv:opencsv:5.8'
+
+    // Testy
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.1'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.1'
+    testImplementation 'org.assertj:assertj-core:3.25.3'
+}
+
+test {
+    useJUnitPlatform()
+}
